@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Is This Safe? — Scam & Link Checker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="top-bar">
+      <h1>Is This Safe?</h1>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="active">English</button>
+        <button type="button" data-lang="mr">मराठी</button>
+        <button type="button" data-lang="hi">हिन्दी</button>
+      </div>
+    </header>
+
+    <p id="subtitle" class="subtitle"></p>
+
+    <label for="scamInput" class="sr-only">Message or link</label>
+    <textarea id="scamInput" rows="5"></textarea>
+
+    <div class="actions">
+      <button type="button" id="pasteBtn" class="btn-secondary"></button>
+      <button type="button" id="checkBtn" class="btn-primary"></button>
+    </div>
+
+    <section id="resultCard" class="result-card hidden" aria-live="polite">
+      <div id="verdictBadge" class="badge"></div>
+      <h2 id="verdictTitle"></h2>
+      <p id="verdictAdvice" class="advice"></p>
+      <ul id="reasonList" class="reasons"></ul>
+      <p id="noteText" class="notes"></p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
