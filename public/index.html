@@ -3,98 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>Is This Safe? — Scam & Link Scanner</title>
+  <meta name="theme-color" content="#2563eb" />
+  <title>Is This Safe? — Scam & Link Checker</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
-
   <main class="container">
     <header class="top-bar">
-      <div class="brand">
-        <div class="shield-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-            <path d="m9 12 2 2 4-4" />
-          </svg>
+      <h1>Is This Safe?</h1>
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="active">English</button>
+          <button type="button" data-lang="mr">मराठी</button>
+          <button type="button" data-lang="hi">हिन्दी</button>
         </div>
-        <div>
-          <h1>Is This Safe?</h1>
-          <span class="tagline">Instant Scam, UPI &amp; Link Inspector</span>
-        </div>
-      </div>
-
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-lang="en" class="active">EN</button>
-        <button type="button" data-lang="mr">मराठी</button>
-        <button type="button" data-lang="hi">हिन्दी</button>
+        <button type="button" id="themeBtn" class="theme-btn" aria-label="Toggle dark or light mode">Dark</button>
       </div>
     </header>
 
-    <section class="scanner-card">
-      <p id="subtitle" class="subtitle"></p>
+    <p id="subtitle" class="subtitle"></p>
 
-      <div class="input-wrapper">
-        <div class="input-toolbar">
-          <span class="input-label">SUSPICIOUS TEXT OR URL</span>
-          <button type="button" id="clearBtn" class="btn-text hidden">Clear</button>
-        </div>
-        <label for="scamInput" class="sr-only">Message or link</label>
-        <textarea id="scamInput" rows="4"></textarea>
-      </div>
+    <label for="scamInput" class="sr-only">Message or link</label>
+    <textarea id="scamInput" rows="5"></textarea>
 
-      <div class="sample-bar" aria-label="Quick test examples">
-        <span class="sample-label">Try sample:</span>
-        <button type="button" class="chip" data-sample="apk">Fake .APK</button>
-        <button type="button" class="chip" data-sample="upi">UPI Request</button>
-        <button type="button" class="chip" data-sample="safe">Safe Link</button>
-      </div>
-
-      <div class="actions">
-        <button type="button" id="pasteBtn" class="btn-secondary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
-            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-          </svg>
-          <span id="pasteBtnText"></span>
-        </button>
-
-        <button type="button" id="checkBtn" class="btn-primary">
-          <span id="checkBtnText"></span>
-        </button>
-      </div>
-    </section>
+    <div class="actions">
+      <button type="button" id="pasteBtn" class="btn-secondary"></button>
+      <button type="button" id="checkBtn" class="btn-primary"></button>
+    </div>
 
     <section id="resultCard" class="result-card hidden" aria-live="polite">
-      <div class="result-header">
-        <span id="verdictBadge" class="badge"></span>
-        <span id="sourceTag" class="source-pill"></span>
-      </div>
-
+      <div id="verdictBadge" class="badge"></div>
       <h2 id="verdictTitle"></h2>
-
-      <div class="meter-track" aria-hidden="true">
-        <div id="meterFill" class="meter-fill"></div>
-      </div>
-
       <p id="verdictAdvice" class="advice"></p>
-
-      <div class="findings-box">
-        <div class="findings-title">Analysis Breakdown</div>
-        <ul id="reasonList" class="reasons"></ul>
-      </div>
-
+      <ul id="reasonList" class="reasons"></ul>
       <p id="noteText" class="notes"></p>
     </section>
-
-    <footer class="footer">
-      <span>Zero data stored • Built for fast family &amp; personal checks</span>
-    </footer>
   </main>
 
   <script type="module" src="app.js"></script>
