@@ -3,8 +3,8 @@
   "short_name": "IsThisSafe",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8fafc",
-  "theme_color": "#1d4ed8",
+  "background_color": "#eef4ff",
+  "theme_color": "#2563eb",
   "share_target": {
     "action": "/",
     "method": "GET",

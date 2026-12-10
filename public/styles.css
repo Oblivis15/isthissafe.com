@@ -4,11 +4,18 @@
   --text: #0f172a;
   --muted: #475569;
   --border: #93c5fd;
+  --focus-ring: rgba(124, 58, 237, 0.2);
+
   --paste-bg: #fef3c7;
   --paste-border: #f59e0b;
   --paste-text: #78350f;
-  --primary-start: #2563eb;
-  --primary-end: #7c3aed;
+
+  --btn-start: #2563eb;
+  --btn-end: #7c3aed;
+  --btn-shadow: rgba(79, 70, 229, 0.25);
+
+  --theme-start: #06b6d4;
+  --theme-end: #2563eb;
 
   --red-bg: #ffe4e6;
   --red-border: #e11d48;
@@ -29,11 +36,18 @@ body.dark {
   --text: #f8fafc;
   --muted: #cbd5e1;
   --border: #334155;
+  --focus-ring: rgba(168, 85, 247, 0.28);
+
   --paste-bg: #312106;
   --paste-border: #f59e0b;
   --paste-text: #fde68a;
-  --primary-start: #3b82f6;
-  --primary-end: #8b5cf6;
+
+  --btn-start: #3b82f6;
+  --btn-end: #8b5cf6;
+  --btn-shadow: rgba(59, 130, 246, 0.25);
+
+  --theme-start: #f59e0b;
+  --theme-end: #ec4899;
 
   --red-bg: #3b0d19;
   --red-border: #fb7185;
@@ -48,7 +62,9 @@ body.dark {
   --green-text: #dcfce7;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -116,13 +132,13 @@ body.dark h1 {
 }
 
 .lang-switch button.active {
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  background: linear-gradient(135deg, var(--btn-start), var(--btn-end));
   color: #ffffff;
   border-color: transparent;
 }
 
 .theme-btn {
-  background: linear-gradient(135deg, #06b6d4, #2563eb);
+  background: linear-gradient(135deg, var(--theme-start), var(--theme-end));
   color: #ffffff;
   border-color: transparent;
 }
@@ -146,7 +162,7 @@ textarea {
 
 textarea:focus {
   border-color: #7c3aed;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .actions {
@@ -171,10 +187,10 @@ textarea:focus {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+  background: linear-gradient(135deg, var(--btn-start), var(--btn-end));
   color: #ffffff;
   border: none;
-  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 8px 20px var(--btn-shadow);
 }
 
 .result-card {
@@ -234,7 +250,9 @@ textarea:focus {
   margin-bottom: 0;
 }
 
-.hidden { display: none; }
+.hidden {
+  display: none;
+}
 
 .sr-only {
   position: absolute;

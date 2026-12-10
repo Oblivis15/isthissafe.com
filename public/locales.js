@@ -12,7 +12,8 @@ export const COPY = {
     safeTitle: "No Known Red Flags Found",
     safeAdvice: "No scam signals matched, but still never share OTPs or PINs with strangers.",
     noMatch: "No suspicious links, APK files, or scam phrases matched.",
-    pasteFallback: "Tap inside the box and choose Paste."
+    pasteFallback: "Tap inside the box and choose Paste.",
+    networkError: "Could not reach /api/check. If running locally, use `vercel dev`."
   },
   mr: {
     subtitle: "लिंकवर क्लिक करण्यापूर्वी संशयास्पद WhatsApp मेसेज, SMS, UPI लिंक किंवा वेबसाइट लिंक येथे पेस्ट करा.",
@@ -27,7 +28,8 @@ export const COPY = {
     safeTitle: "कोणताही धोका आढळला नाही",
     safeAdvice: "सध्या धोक्याचे संकेत नाहीत, तरीही अनोळखी व्यक्तीला OTP किंवा PIN देऊ नका.",
     noMatch: "कोणतीही संशयास्पद लिंक, APK फाइल किंवा फसवणुकीचे शब्द आढळले नाहीत.",
-    pasteFallback: "बॉक्सवर टॅप करून Paste निवडा."
+    pasteFallback: "बॉक्सवर टॅप करून Paste निवडा.",
+    networkError: "/api/check शी संपर्क होऊ शकला नाही. स्थानिक तपासणीसाठी `vercel dev` वापरा."
   },
   hi: {
     subtitle: "लिंक खोलने से पहले संदिग्ध WhatsApp संदेश, SMS, UPI लिंक या वेबसाइट लिंक यहाँ पेस्ट करें।",
@@ -42,6 +44,7 @@ export const COPY = {
     safeTitle: "कोई स्पष्ट खतरा नहीं मिला",
     safeAdvice: "फिलहाल खतरे के संकेत नहीं मिले, फिर भी OTP या PIN किसी को न बताएं।",
     noMatch: "कोई संदिग्ध लिंक, APK फ़ाइल या स्कैम शब्द नहीं मिले।",
-    pasteFallback: "बॉक्स के अंदर टैप करके Paste चुनें।"
+    pasteFallback: "बॉक्स के अंदर टैप करके Paste चुनें।",
+    networkError: "/api/check तक नहीं पहुँच सके। लोकल टेस्ट के लिए `vercel dev` चलाएं।"
   }
 };
