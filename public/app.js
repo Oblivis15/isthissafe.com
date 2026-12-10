@@ -144,7 +144,7 @@ checkBtn.addEventListener("click", async () => {
 
   const t = COPY[currentLang];
   checkBtn.disabled = true;
-  checkBtnText.textContent = t.checkingBtn;
+  checkBtn.textContent = t.checkingBtn;
 
   try {
     const res = await fetch("/api/check", {
