@@ -7,16 +7,16 @@ const inputEl = document.getElementById("scamInput");
 const pasteBtn = document.getElementById("pasteBtn");
 const checkBtn = document.getElementById("checkBtn");
 const themeBtn = document.getElementById("themeBtn");
-const resultCard = document.getElementById("resultCard");
+const chamberBox = document.getElementById("chamberBox");
 const hemicycleSvg = document.getElementById("hemicycleSvg");
 const scoreNumber = document.getElementById("scoreNumber");
+const resultCard = document.getElementById("resultCard");
 const verdictBadge = document.getElementById("verdictBadge");
 const verdictTitle = document.getElementById("verdictTitle");
 const verdictAdvice = document.getElementById("verdictAdvice");
 const reasonList = document.getElementById("reasonList");
 const noteText = document.getElementById("noteText");
 
-// Build 100-dot HOI4-style Congress semicircle (5 concentric rows = 100 dots)
 function buildHemicycle() {
   const cx = 160;
   const cy = 162;
@@ -26,12 +26,11 @@ function buildHemicycle() {
     { radius: 110, count: 20 },
     { radius: 128, count: 23 },
     { radius: 146, count: 26 }
-  ]; // 14 + 17 + 20 + 23 + 26 = 100 dots
+  ]; // 100 seats total
 
   const seats = [];
   for (const row of rows) {
     for (let i = 0; i < row.count; i++) {
-      // Angle sweeps from PI (left) to 0 (right)
       const t = row.count === 1 ? 0.5 : i / (row.count - 1);
       const angle = Math.PI * (1 - t);
       seats.push({
@@ -42,7 +41,6 @@ function buildHemicycle() {
     }
   }
 
-  // Sort left-to-right by angle (like HOI4 party seats sweeping across the chamber)
   seats.sort((a, b) => b.angle - a.angle);
 
   hemicycleSvg.innerHTML = seats
@@ -53,19 +51,25 @@ function buildHemicycle() {
     .join("");
 }
 
-function renderHemicycleScore(score) {
+function resetHemicycle() {
+  chamberBox.className = "chamber-box";
+  scoreNumber.textContent = "—";
+  hemicycleSvg.querySelectorAll("circle").forEach((c) => c.classList.remove("active"));
+}
+
+function setHemicycleResult(score, level) {
   const clamped = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
+  chamberBox.className = `chamber-box state-${level}`;
   scoreNumber.textContent = clamped;
 
-  // Light up at least 6 seats on a 0-score "SAFE" result so the green arc is clearly visible
-  const litSeats = clamped === 0 ? 100 : clamped;
-  const circles = hemicycleSvg.querySelectorAll("circle");
-  circles.forEach((circle, idx) => {
+  const litSeats = clamped === 0 && level === "safe" ? 100 : clamped;
+  hemicycleSvg.querySelectorAll("circle").forEach((circle, idx) => {
     circle.classList.toggle("active", idx < litSeats);
   });
 }
 
 buildHemicycle();
+resetHemicycle();
 
 function applyTheme(isDark) {
   document.body.classList.toggle("dark", isDark);
@@ -140,7 +144,7 @@ checkBtn.addEventListener("click", async () => {
 
   const t = COPY[currentLang];
   checkBtn.disabled = true;
-  checkBtn.textContent = t.checkingBtn;
+  checkBtnText.textContent = t.checkingBtn;
 
   try {
     const res = await fetch("/api/check", {
@@ -167,8 +171,8 @@ checkBtn.addEventListener("click", async () => {
       advice = t.cautionAdvice;
     }
 
+    setHemicycleResult(data.score, level);
     resultCard.className = `result-card ${level}`;
-    renderHemicycleScore(data.score);
     verdictBadge.textContent = `${badge} • RISK ${data.score}/100`;
     verdictTitle.textContent = title;
     verdictAdvice.textContent = advice;
@@ -180,8 +184,8 @@ checkBtn.addEventListener("click", async () => {
     noteText.textContent = (data.notes || []).join(" ");
     resultCard.classList.remove("hidden");
   } catch {
+    resetHemicycle();
     resultCard.className = "result-card caution";
-    renderHemicycleScore(0);
     verdictBadge.textContent = "ERROR";
     verdictTitle.textContent = t.cautionTitle;
     verdictAdvice.textContent = t.networkError;

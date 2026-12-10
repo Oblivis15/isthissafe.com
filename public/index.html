@@ -32,15 +32,17 @@
       <button type="button" id="checkBtn" class="btn-primary"></button>
     </div>
 
-    <section id="resultCard" class="result-card hidden" aria-live="polite">
+    <div id="chamberBox" class="chamber-box">
       <div class="hemicycle-wrap">
         <svg id="hemicycleSvg" viewBox="0 0 320 175" class="hemicycle-svg" role="img" aria-label="Risk meter semicircle"></svg>
         <div class="hemicycle-center">
-          <span id="scoreNumber" class="score-number">0</span>
+          <span id="scoreNumber" class="score-number">—</span>
           <span class="score-sub">/ 100 RISK</span>
         </div>
       </div>
+    </div>
 
+    <section id="resultCard" class="result-card hidden" aria-live="polite">
       <div id="verdictBadge" class="badge"></div>
       <h2 id="verdictTitle"></h2>
       <p id="verdictAdvice" class="advice"></p>
