@@ -261,3 +261,63 @@ textarea:focus {
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+/* HOI4-style 100-dot Threat Hemicycle */
+.hemicycle-wrap {
+  position: relative;
+  max-width: 310px;
+  margin: 0 auto 12px;
+}
+
+.hemicycle-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hemicycle-svg circle {
+  transition: fill 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+  opacity: 0.22;
+  fill: currentColor;
+}
+
+.hemicycle-svg circle.active {
+  opacity: 1;
+}
+
+.result-card.high .hemicycle-svg circle.active {
+  fill: #e11d48;
+}
+
+.result-card.caution .hemicycle-svg circle.active {
+  fill: #d97706;
+}
+
+.result-card.safe .hemicycle-svg circle.active {
+  fill: #16a34a;
+}
+
+body.dark .result-card.high .hemicycle-svg circle.active { fill: #fb7185; }
+body.dark .result-card.caution .hemicycle-svg circle.active { fill: #fbbf24; }
+body.dark .result-card.safe .hemicycle-svg circle.active { fill: #4ade80; }
+
+.hemicycle-center {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.score-number {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 900;
+}
+
+.score-sub {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
